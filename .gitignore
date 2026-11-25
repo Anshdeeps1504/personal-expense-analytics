@@ -1,0 +1,29 @@
+# Local Python environment
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local secrets and machine-specific settings
+.env
+.streamlit/secrets.toml
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Generated data and model files (we will selectively add shareable samples later)
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
