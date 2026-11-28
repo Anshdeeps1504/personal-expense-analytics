@@ -89,6 +89,33 @@ class ExpensePreprocessor:
         """Learn the preprocessing rules and encode the same rows."""
         return self.fit(features).transform(features)
 
+    def to_dict(self) -> dict[str, object]:
+        """Export learned preprocessing state in a JSON-friendly form."""
+        if not self.is_fitted:
+            raise RuntimeError("Fit the preprocessor before exporting its state.")
+        return {
+            "numeric_medians": self.numeric_medians,
+            "category_values": self.category_values,
+            "output_columns": self.output_columns,
+            "unknown_label": UNKNOWN_LABEL,
+        }
+
+    @classmethod
+    def from_dict(cls, state: dict[str, object]) -> "ExpensePreprocessor":
+        """Restore learned medians and category vocabularies from exported state."""
+        preprocessor = cls()
+        preprocessor.numeric_medians = {
+            str(column): float(value)
+            for column, value in dict(state["numeric_medians"]).items()
+        }
+        preprocessor.category_values = {
+            str(column): [str(value) for value in values]
+            for column, values in dict(state["category_values"]).items()
+        }
+        preprocessor.output_columns = [str(value) for value in state["output_columns"]]
+        preprocessor.is_fitted = True
+        return preprocessor
+
 
 def main() -> None:
     """Fit the reusable preprocessor and save a local encoded feature matrix."""

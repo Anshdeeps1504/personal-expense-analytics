@@ -31,6 +31,7 @@ models/*
 reports/figures/*.png
 reports/eda_*.csv
 reports/eda_*.txt
+reports/experiment_runs.csv
 
 # OS/editor files
 .DS_Store
