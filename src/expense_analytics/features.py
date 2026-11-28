@@ -17,16 +17,19 @@ TRANSFER_LIKE_CATEGORIES = {
     "recurring deposit",
 }
 
-MODEL_FEATURE_COLUMNS = [
+NUMERIC_FEATURE_COLUMNS = [
     "log_amount",
     "month_sin",
     "month_cos",
     "is_weekend",
+]
+CATEGORICAL_FEATURE_COLUMNS = [
     "day_of_week",
     "category",
     "subcategory",
     "payment_mode",
 ]
+MODEL_FEATURE_COLUMNS = [*NUMERIC_FEATURE_COLUMNS, *CATEGORICAL_FEATURE_COLUMNS]
 
 
 def add_analysis_group(data: pd.DataFrame) -> pd.DataFrame:

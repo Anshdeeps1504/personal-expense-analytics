@@ -3,3 +3,4 @@ pandas>=3.0.6,<4.0
 
 # Static charts for exploratory analysis
 matplotlib>=3.11,<4.0
+
