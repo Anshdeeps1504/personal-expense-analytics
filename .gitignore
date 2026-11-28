@@ -27,6 +27,11 @@ data/processed/*
 models/*
 !models/.gitkeep
 
+# Local analysis results made from the source dataset while its reuse terms are unclear
+reports/figures/*.png
+reports/eda_*.csv
+reports/eda_*.txt
+
 # OS/editor files
 .DS_Store
 Thumbs.db
