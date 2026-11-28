@@ -33,6 +33,7 @@ reports/eda_*.csv
 reports/eda_*.txt
 reports/experiment_runs.csv
 reports/Personal_Expense_Analytics_Capstone_Report.docx
+reports/Personal_Expense_Analytics_Capstone_Report_Reader_Friendly.docx
 
 # OS/editor files
 .DS_Store
