@@ -9,16 +9,15 @@ matplotlib.use("Agg")  # Save chart files without opening a separate window.
 import matplotlib.pyplot as plt
 import pandas as pd
 
+if __package__:
+    from .features import add_analysis_group
+else:
+    from features import add_analysis_group
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CLEAN_DATA_PATH = PROJECT_ROOT / "data" / "processed" / "transactions_clean.csv"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
-TRANSFER_LIKE_CATEGORIES = {
-    "money transfer",
-    "investment",
-    "public provident fund",
-    "recurring deposit",
-}
 
 
 def load_clean_data(path: Path = CLEAN_DATA_PATH) -> pd.DataFrame:
@@ -52,16 +51,11 @@ def make_exploration_outputs(data: pd.DataFrame) -> dict[str, object]:
     reports_dir = PROJECT_ROOT / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
 
-    data = data.copy()
-    data["analysis_group"] = data["transaction_type"].replace(
-        {"Transfer-Out": "Transfer/Investment"}
-    )
-    normalized_category = data["category"].astype("string").str.strip().str.casefold()
+    data = add_analysis_group(data)
     inferred_transfer_mask = (
         data["transaction_type"].eq("Expense")
-        & normalized_category.isin(TRANSFER_LIKE_CATEGORIES)
+        & data["analysis_group"].eq("Transfer/Investment")
     )
-    data.loc[inferred_transfer_mask, "analysis_group"] = "Transfer/Investment"
 
     expenses = data.loc[data["analysis_group"] == "Expense"].copy()
     incomes = data.loc[data["analysis_group"] == "Income"].copy()
