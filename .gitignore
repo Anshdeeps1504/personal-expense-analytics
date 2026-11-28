@@ -17,6 +17,10 @@ htmlcov/
 # Notebook checkpoints
 .ipynb_checkpoints/
 
+# Downloaded third-party data: reuse terms are not confirmed yet
+data/raw/*
+!data/raw/.gitkeep
+
 # Generated data and model files (we will selectively add shareable samples later)
 data/processed/*
 !data/processed/.gitkeep
