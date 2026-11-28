@@ -1,6 +1,7 @@
 """Load and profile the capstone's locally stored raw transaction CSV."""
 
 from pathlib import Path
+import argparse
 
 import pandas as pd
 
@@ -37,9 +38,9 @@ def load_raw_data(path: Path = RAW_DATA_PATH) -> pd.DataFrame:
     return data
 
 
-def main() -> None:
+def main(input_path: Path = RAW_DATA_PATH) -> None:
     """Print a first look at the loaded data without changing the source file."""
-    data = load_raw_data()
+    data = load_raw_data(input_path)
 
     print(f"Loaded {len(data):,} rows and {len(data.columns)} columns.")
     print("\nColumns:")
@@ -59,4 +60,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=RAW_DATA_PATH,
+        help="CSV path (defaults to data/raw/Daily Household Transactions.csv)",
+    )
+    main(parser.parse_args().input)

@@ -13,7 +13,7 @@
 
 Kaggle displays **“Other (specified in description)”** as the license. The visible dataset description does not provide the additional license terms. Kaggle's dataset guidance says that publishers selecting this option should state the license in the description. Until the terms are confirmed, keep the downloaded source CSV local and do not commit or redistribute it.
 
-The repository's `.gitignore` excludes files in `data/raw/` for this reason. A small synthetic sample will be prepared separately for public demonstrations and reproducibility.
+The repository's `.gitignore` excludes files in `data/raw/` for this reason. The repository includes `data/sample/transactions_synthetic_sample.csv`, generated from scratch for public demonstrations. It contains no source-dataset rows; see [sample_data.md](sample_data.md).
 
 ## Known data caveats
 

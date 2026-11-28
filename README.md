@@ -23,6 +23,7 @@ The included Kaggle dataset is described as dummy transactions for one individua
 
 ```text
 app.py                         Streamlit dashboard
+data/sample/                   Fictional sample CSV (tracked by Git)
 data/raw/                      Local source file (ignored by Git)
 data/processed/                Generated analysis files (ignored by Git)
 docs/                          Data, design, and testing decisions
@@ -43,28 +44,28 @@ python -m venv .venv
 
 ## Data setup and reuse
 
-The workflow currently uses the [Daily Transactions Dataset on Kaggle](https://www.kaggle.com/datasets/prasad22/daily-transactions-dataset). Download `Daily Household Transactions.csv` and place it here:
+The repository includes a small synthetic CSV that is safe to share and works with the pipeline. To use the larger [Daily Transactions Dataset on Kaggle](https://www.kaggle.com/datasets/prasad22/daily-transactions-dataset), download `Daily Household Transactions.csv` and place it here:
 
 ```text
 data/raw/Daily Household Transactions.csv
 ```
 
-Kaggle currently displays **“Other (specified in description)”** as the license, but the visible description does not state the additional terms. Until reuse is confirmed, do not commit or redistribute the source CSV or outputs derived from it. The `.gitignore` excludes the raw file, processed data, model artifacts, experiment log, and generated figures. See [docs/data_source.md](docs/data_source.md).
+Kaggle currently displays **“Other (specified in description)”** as the license, but the visible description does not state the additional terms. Until reuse is confirmed, do not commit or redistribute the source CSV or outputs derived from it. The `.gitignore` excludes the raw file, processed data, model artifacts, experiment log, and generated figures. The synthetic sample is fictional and contains no records from the Kaggle data. See [docs/data_source.md](docs/data_source.md) and [docs/sample_data.md](docs/sample_data.md).
 
 ## Run the pipeline
 
-Each command is run from the project folder in PowerShell:
+Each command is run from the project folder in PowerShell. To try the public synthetic sample, run:
 
 ```powershell
-.\.venv\Scripts\python.exe src\expense_analytics\load_data.py
-.\.venv\Scripts\python.exe src\expense_analytics\clean_data.py
+.\.venv\Scripts\python.exe src\expense_analytics\load_data.py --input data\sample\transactions_synthetic_sample.csv
+.\.venv\Scripts\python.exe src\expense_analytics\clean_data.py --input data\sample\transactions_synthetic_sample.csv
 .\.venv\Scripts\python.exe src\expense_analytics\explore_data.py
 .\.venv\Scripts\python.exe src\expense_analytics\features.py
 .\.venv\Scripts\python.exe src\expense_analytics\preprocessing.py
 .\.venv\Scripts\python.exe src\expense_analytics\anomaly_model.py
 ```
 
-Run them in order. Cleaning creates `data/processed/transactions_clean.csv`; later steps use that file. The anomaly step writes a local score file, experiment log, and JSON model artifact. Those outputs are intentionally ignored by Git while the source reuse terms remain unresolved.
+Run them in order. The first two commands accept any CSV path using the expected eight columns; without `--input`, they use the Kaggle file in `data/raw`. Cleaning creates `data/processed/transactions_clean.csv`; later steps use that file. Running the sample workflow overwrites local processed outputs from any prior run. The anomaly step writes a local score file, experiment log, and JSON model artifact. Those outputs are intentionally ignored by Git while the source reuse terms remain unresolved.
 
 ## Run the dashboard
 
@@ -89,7 +90,7 @@ The tests use small synthetic records and do not need the Kaggle CSV or a traine
 - The source data uses `Expense`, `Income`, and `Transfer-Out` labels. Category names such as `Investment` and `Money transfer` are treated as transfer/investment activity for analysis; this is a documented assumption, not verified transaction intent.
 - The anomaly model uses amount and calendar features. It has no verified anomaly labels, so flags are candidates for manual review, not confirmed fraud or errors.
 - The dataset is described as dummy data, has limited coverage through 2018, and may not represent broader spending behavior.
-- Generated artifacts remain local until data redistribution rights are clear. A public synthetic sample and the final capstone report remain to be added.
+- Generated artifacts remain local until data redistribution rights are clear. The public synthetic sample is available for a reproducible demo; the final capstone report remains to be added.
 
 ## Design notes
 

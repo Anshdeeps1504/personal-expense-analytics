@@ -1,6 +1,7 @@
 """Clean the raw transaction data and save reviewable outputs."""
 
 from pathlib import Path
+import argparse
 
 import pandas as pd
 
@@ -78,9 +79,9 @@ def clean_transactions(raw_data: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFra
     return cleaned_data, duplicate_rows, removed_copy_count
 
 
-def main() -> None:
+def main(input_path: Path | None = None) -> None:
     """Load, clean, validate, and write local processed data files."""
-    raw_data = load_raw_data()
+    raw_data = load_raw_data(input_path) if input_path else load_raw_data()
     cleaned_data, duplicate_rows, removed_copy_count = clean_transactions(raw_data)
 
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -101,4 +102,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="CSV path (defaults to data/raw/Daily Household Transactions.csv)",
+    )
+    main(parser.parse_args().input)
