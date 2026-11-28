@@ -1,43 +1,103 @@
 # Personal Expense Analytics
 
-A beginner-friendly, portfolio-ready capstone that turns expense records into a validated, analysis-ready dataset, useful spending insights, and an interactive dashboard.
+A beginner-friendly data-engineering and analytics capstone. The workflow profiles and validates transaction data, removes duplicate copies, documents spending assumptions, creates reusable model features, records anomaly-detection experiments, and presents the results in a local Streamlit dashboard.
 
-## Project goals
+## Problem
 
-- Import and validate expense data.
-- Clean records and document data-quality decisions.
-- Explore spending patterns and create clear visualizations.
-- Build reusable feature-engineering and preprocessing steps.
-- Train a small, appropriate model and record experiments.
-- Present results in a Streamlit dashboard.
-- Document implementation, checks, results, and limitations for the capstone report.
+Personal transaction exports often contain mixed date formats, missing descriptive fields, duplicate records, and transfers that can be mistaken for day-to-day spending. This project builds a repeatable pipeline that keeps the source labels available for audit while producing analysis-ready outputs and reviewable insights.
 
-## Project status
+The included Kaggle dataset is described as dummy transactions for one individual. Treat the results as a demonstration of the workflow, not as evidence about a real household.
 
-**Stage 1 — repository setup.** The project folders and isolated Python environment are in place. Data source and implementation details will be added as we build and verify each stage.
+## Current features
 
-## Repository structure
+- Raw-file schema checks and a non-destructive data profile.
+- Cleaning, validation, duplicate review outputs, and documented missing-value decisions.
+- Exploratory analysis with saved charts and summary tables.
+- Calendar, amount, and category feature engineering.
+- Reusable preprocessing with median imputation, an `Unknown` category, and one-hot encoding.
+- A pure-Python Isolation Forest with repeatable contamination-sensitivity runs and JSON model export.
+- A local Streamlit dashboard with date/category filters, cash-flow metrics, charts, and anomaly review suggestions.
+- Unit tests using synthetic in-memory records.
+
+## Project layout
 
 ```text
-data/
-  raw/                 Source or sample input data
-  processed/           Generated cleaned data
-docs/                  Project notes and data documentation
-models/                Exported model artifacts
-notebooks/             Exploratory analysis notebooks
-reports/figures/       Figures used in the report
-src/expense_analytics/ Reusable project code
-tests/                 Automated checks
+app.py                         Streamlit dashboard
+data/raw/                      Local source file (ignored by Git)
+data/processed/                Generated analysis files (ignored by Git)
+docs/                          Data, design, and testing decisions
+models/                        Local exported model files (ignored by Git)
+reports/figures/               Generated charts (ignored by Git)
+src/expense_analytics/         Reusable data and modeling scripts
+tests/                         Automated unit tests
 ```
 
-## Setup
+## Setup on Windows PowerShell
 
-Python 3.15.2 is currently being used in a project-local `.venv` environment. Package installation and run instructions will be added after we confirm the dependency set.
+Run these commands from the project folder. Activation is optional; using the virtual environment's Python directly avoids PowerShell script execution-policy issues.
 
-## Data and privacy
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-Use fictional or appropriately anonymized expense records. Do not commit personal financial statements, credentials, or other private data.
+## Data setup and reuse
 
-## Results
+The workflow currently uses the [Daily Transactions Dataset on Kaggle](https://www.kaggle.com/datasets/prasad22/daily-transactions-dataset). Download `Daily Household Transactions.csv` and place it here:
 
-Analysis findings, dashboard screenshots, model details, and report evidence will be added as the project is completed.
+```text
+data/raw/Daily Household Transactions.csv
+```
+
+Kaggle currently displays **“Other (specified in description)”** as the license, but the visible description does not state the additional terms. Until reuse is confirmed, do not commit or redistribute the source CSV or outputs derived from it. The `.gitignore` excludes the raw file, processed data, model artifacts, experiment log, and generated figures. See [docs/data_source.md](docs/data_source.md).
+
+## Run the pipeline
+
+Each command is run from the project folder in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe src\expense_analytics\load_data.py
+.\.venv\Scripts\python.exe src\expense_analytics\clean_data.py
+.\.venv\Scripts\python.exe src\expense_analytics\explore_data.py
+.\.venv\Scripts\python.exe src\expense_analytics\features.py
+.\.venv\Scripts\python.exe src\expense_analytics\preprocessing.py
+.\.venv\Scripts\python.exe src\expense_analytics\anomaly_model.py
+```
+
+Run them in order. Cleaning creates `data/processed/transactions_clean.csv`; later steps use that file. The anomaly step writes a local score file, experiment log, and JSON model artifact. Those outputs are intentionally ignored by Git while the source reuse terms remain unresolved.
+
+## Run the dashboard
+
+After cleaning and anomaly scoring, start the local dashboard:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Streamlit prints a local address, usually `http://localhost:8501`. Stop the server with **Ctrl+C** in the PowerShell window running it. More detail is in [docs/dashboard.md](docs/dashboard.md).
+
+## Run checks
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The tests use small synthetic records and do not need the Kaggle CSV or a trained model artifact. Details are in [docs/testing.md](docs/testing.md).
+
+## Interpretation and limitations
+
+- The source data uses `Expense`, `Income`, and `Transfer-Out` labels. Category names such as `Investment` and `Money transfer` are treated as transfer/investment activity for analysis; this is a documented assumption, not verified transaction intent.
+- The anomaly model uses amount and calendar features. It has no verified anomaly labels, so flags are candidates for manual review, not confirmed fraud or errors.
+- The dataset is described as dummy data, has limited coverage through 2018, and may not represent broader spending behavior.
+- Generated artifacts remain local until data redistribution rights are clear. A public synthetic sample and the final capstone report remain to be added.
+
+## Design notes
+
+- [Data source and reuse status](docs/data_source.md)
+- [Cleaning decisions](docs/cleaning_decisions.md)
+- [EDA decisions](docs/eda_decisions.md)
+- [Feature engineering](docs/feature_engineering.md)
+- [Reusable preprocessing](docs/preprocessing_pipeline.md)
+- [Anomaly model and experiments](docs/anomaly_model.md)
+- [Dashboard](docs/dashboard.md)
+- [Testing](docs/testing.md)
