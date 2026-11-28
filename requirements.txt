@@ -1,0 +1,2 @@
+# Data loading and tabular analysis
+pandas>=3.0.6,<4.0
